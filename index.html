@@ -140,7 +140,7 @@ footer .links{display:flex;flex-wrap:wrap;gap:8px 22px;margin-bottom:14px}
 @media(max-width:600px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.art .photo img,.book,.steam i,.box .btn{animation:none}.steam{display:none}}
 #bar{position:fixed;top:0;left:0;height:4px;width:0;background:var(--red);z-index:9}
-.rot{font-size:19px;color:#fff;margin:-4px 0 14px;line-height:1.6;min-height:1.6em}.rot span{color:#ffd8cf;font-weight:700;white-space:nowrap;text-decoration:underline 3px var(--red);text-underline-offset:6px;transition:opacity .35s}.rot span.out{opacity:0}@media(max-width:600px){.rot{min-height:3.2em}.rot span{display:block}}
+.rot{font-size:19px;color:#fff;margin:-4px 0 14px;line-height:1.6;min-height:1.6em}.rot span{color:#ffd8cf;font-weight:700;white-space:nowrap;text-decoration:underline 3px var(--red);text-underline-offset:6px;transition:opacity .35s}.rot span.rfade{opacity:0}@media(max-width:600px){.rot{height:3.2em;overflow:hidden}.rot span{display:block}}
 .ticker{background:var(--red);color:#fff;overflow:hidden;white-space:nowrap;padding:14px 0;font-weight:700}
 .ticker div{display:inline-flex;gap:38px;animation:tick 40s linear infinite;padding-left:38px}
 .ticker span::before{content:"•";margin-right:38px;opacity:.6}
@@ -454,7 +454,7 @@ footer .links{display:flex;flex-wrap:wrap;gap:8px 22px;margin-bottom:14px}
  const days=[...document.querySelectorAll('.week-row .day')]; let di=0;
  if(!reduce) setInterval(()=>{days.forEach(d=>d.classList.remove('on'));days[di].classList.add('on');di=(di+1)%days.length},1400); const bar=document.getElementById('bar');addEventListener('scroll',()=>{const h=document.documentElement;bar.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
  const rotList=['empadão de carne','frango assado com batatas','caril suave de frango','rojões com batata','pizza de tabuleiro','bacalhau à Gomes de Sá'];let ri=0;const rot=document.getElementById('rot');
- if(!reduce)setInterval(()=>{rot.classList.add('out');setTimeout(()=>{ri=(ri+1)%rotList.length;rot.textContent=rotList[ri];rot.classList.remove('out')},350)},2600);
+ if(!reduce)setInterval(()=>{rot.classList.add('rfade');setTimeout(()=>{ri=(ri+1)%rotList.length;rot.textContent=rotList[ri];rot.classList.remove('rfade')},350)},2600);
  const big=document.getElementById('c260');const io2=new IntersectionObserver(es=>{if(es[0].isIntersecting){big.classList.add('in');countUp(big);io2.disconnect()}},{threshold:.4});io2.observe(big);
  const res=document.getElementById('res');
  document.getElementById('opts').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('#opts button').forEach(x=>x.setAttribute('aria-pressed',x===b));const w=weeks[+b.dataset.w];const n=+b.dataset.w+1;res.hidden=false;res.classList.remove('show');res.innerHTML=`<img src="img/${w[0]}.jpg" alt=""><div><span class="small">A tua semana para começar</span><h3>Semana ${n}: ${w[1]}</h3><p>${w[2]}.</p><a href="#amostra" style="color:var(--red);font-weight:700">Ver uma amostra do guia ↓</a></div>`;requestAnimationFrame(()=>requestAnimationFrame(()=>res.classList.add('show')))});
