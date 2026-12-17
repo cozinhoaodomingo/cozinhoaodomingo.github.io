@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cozinho ao Domingo</title>
+<meta name="claude:search" content="Página de vendas de um guia digital de receitas portuguesas para cozinhar os jantares da semana numa só sessão ao domingo. Mostra fotos dos pratos, as 8 semanas temáticas, um exemplo de receita e de lista de compras, os bónus, o preço único e perguntas frequentes. Estilo de landing page de infoproduto, com azul de azulejo e vermelho tomate.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1a33);--ink:light-dark(#14213d,#eef2fb);--soft:light-dark(#4a5873,#b7c2da);--blue:#1f4fb5;--deep:light-dark(#163a87,#0a1530);--band:light-dark(#eef3fd,#15254a);--red:#e2452b;--line:light-dark(#dbe3f3,#2a3b63)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.08;margin:0 0 .5em}
+h1{font-size:clamp(36px,6vw,58px)}h2{font-size:clamp(30px,4.2vw,44px)}h3{font-size:22px}
+p{margin:0 0 1em}img{display:block;max-width:100%}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+section{padding:clamp(56px,8vw,96px) 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 30px;border-radius:999px;background:var(--red);color:#fff;font-weight:700;font-size:18px;text-decoration:none;border:0;cursor:pointer;box-shadow:0 8px 24px #e2452b44;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}.btn:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.small{font-size:14px;color:var(--soft)}
+nav{position:sticky;top:0;z-index:5;background:var(--deep);color:#fff}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:12px}
+nav b{font-family:"Young Serif",serif;font-weight:400;font-size:21px}
+nav a{color:#fff;font-weight:700;text-decoration:none;border:2px solid #fff6;border-radius:999px;padding:8px 18px;font-size:15px;white-space:nowrap}
+.hero{background:var(--deep);color:#fff;padding:0;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:40px;align-items:center;padding-block:56px 64px}
+.hero p.lead{font-size:20px;color:#d7e1f7;max-width:34em}
+.hero ul{list-style:none;padding:0;margin:22px 0 30px;display:grid;gap:8px}
+.hero li{padding-left:30px;position:relative}.hero li::before{content:"";position:absolute;left:4px;top:.45em;width:14px;height:8px;border:solid #fff;border-width:0 0 3px 3px;transform:rotate(-45deg)}
+.price{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.price strong{font-size:34px;font-family:"Young Serif",serif;font-weight:400}
+.hero .small{color:#b9c7e8;margin-top:14px}
+.art{position:relative;aspect-ratio:1/1}
+.art .photo{position:absolute;inset:0 0 12% 10%;border-radius:22px;overflow:hidden;box-shadow:0 30px 60px #0007}
+.art .photo img{width:100%;height:100%;object-fit:cover}
+.book{position:absolute;left:0;bottom:0;width:44%;aspect-ratio:210/297;background:#1f4fb5;border-radius:4px 10px 10px 4px;box-shadow:-6px 0 0 #163a87 inset,0 24px 40px #0008;overflow:hidden;transform:rotate(-5deg);display:flex;flex-direction:column}
+.book img{height:58%;object-fit:cover}
+.book div{padding:9% 10%;color:#fff;font-family:"Young Serif",serif;font-size:clamp(15px,2.2vw,24px);line-height:1.05}
+.book small{display:block;font-family:Figtree,sans-serif;font-size:clamp(8px,.9vw,11px);margin-top:8px;color:#f7d9d3}
+.pain{background:var(--band)}
+.pain .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
+.pain img{border-radius:20px;aspect-ratio:4/3;object-fit:cover;width:100%}
+.week-row{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-top:36px}
+.day{background:var(--band);border-radius:16px;padding:18px 14px;border-top:5px solid var(--blue)}
+.day.sun{background:var(--blue);color:#fff;border-color:var(--red)}
+.day b{display:block;font-size:15px;margin-bottom:6px}.day span{font-size:15px;line-height:1.4;display:block}
+.day.sun span{color:#e4ebfb}
+.center{text-align:center;max-width:760px;margin:0 auto}
+.rule{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:28px}
+.rule div{border-radius:18px;padding:24px;background:var(--bg);border:2px solid var(--line)}
+.rule big{font-family:"Young Serif",serif;font-size:46px;color:var(--blue);display:block;line-height:1}
+.grid8{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:36px}
+.card{border-radius:18px;overflow:hidden;background:var(--band)}
+.card img{aspect-ratio:4/3;object-fit:cover;width:100%}
+.card div{padding:16px 18px 20px}
+.card .n{color:var(--red);font-weight:700;font-size:14px}
+.card h3{font-size:20px;margin:2px 0 8px}
+.card p{font-size:14.5px;color:var(--soft);margin:0;line-height:1.45}
+.inside{background:var(--deep);color:#fff}
+.inside .small{color:#b9c7e8}
+.sample{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:22px;margin-top:36px}
+.paper{background:#fffdf8;color:#24303f;border-radius:14px;padding:26px;box-shadow:0 20px 40px #0006}
+.paper img{border-radius:8px;aspect-ratio:16/9;object-fit:cover;width:100%;margin-bottom:14px}
+.paper .tag{font-size:13px;font-weight:700;color:#b07d12}
+.paper h3{color:#1d4a86;margin:4px 0 8px}
+.paper p{font-size:15.5px}
+.paper h4{margin:12px 0 6px;color:#1d4a86;font-family:"Young Serif",serif;font-weight:400;font-size:17px}
+.paper ul{list-style:none;padding:0;margin:0;font-size:15px}
+.paper li{padding:5px 0 5px 26px;position:relative;border-bottom:1px solid #e6eaf1}
+.paper li::before{content:"";position:absolute;left:0;top:9px;width:13px;height:13px;border:2px solid #1d4a86;border-radius:3px}
+.bonus{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:36px}
+.bonus div{border:2px solid var(--line);border-radius:18px;padding:24px}
+.bonus b{color:var(--red);font-size:14px}
+.fit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin-top:30px}
+.fit div{border-radius:18px;padding:26px;background:var(--band)}
+.fit ul{margin:0;padding-left:20px}.fit li{margin-bottom:8px}
+.offer{background:var(--blue);color:#fff}
+.box{max-width:640px;margin:0 auto;background:var(--bg);color:var(--ink);border-radius:26px;padding:clamp(26px,5vw,44px);text-align:center;box-shadow:0 30px 60px #0005}
+.box ul{text-align:left;list-style:none;padding:0;margin:22px 0;display:grid;gap:10px}
+.box li{padding-left:30px;position:relative;border-bottom:1px solid var(--line);padding-bottom:10px}
+.box li::before{content:"";position:absolute;left:4px;top:.4em;width:13px;height:7px;border:solid var(--red);border-width:0 0 3px 3px;transform:rotate(-45deg)}
+.box .big{font-family:"Young Serif",serif;font-size:64px;line-height:1;margin:8px 0 2px}
+.box .btn{width:100%;margin-top:14px}
+.reviews{background:var(--band)}
+.reviews .slot{max-width:760px;margin:26px auto 0;border:2px dashed var(--line);border-radius:18px;padding:26px;text-align:center;color:var(--soft)}
+details{border-bottom:1px solid var(--line);padding:6px 0}
+summary{cursor:pointer;font-weight:700;font-size:18px;padding:14px 0;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::after{content:"+";color:var(--red);font-size:26px;line-height:1}
+details[open] summary::after{content:"–"}
+details p{color:var(--soft)}
+.faq{max-width:820px;margin:0 auto}
+footer{background:var(--deep);color:#b9c7e8;padding:40px 0;font-size:14px}
+footer a{color:#fff}
+footer .links{display:flex;flex-wrap:wrap;gap:8px 22px;margin-bottom:14px}
+.mbar{display:none}
+@media(max-width:900px){
+ .hero .wrap,.pain .wrap,.sample{grid-template-columns:minmax(0,1fr)}
+ .art{max-width:520px;width:100%;margin:0 auto}
+ .grid8{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .week-row{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .bonus{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:600px){
+ .rule,.fit{grid-template-columns:minmax(0,1fr)}
+ .week-row{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .grid8{gap:12px}.card div{padding:12px 12px 14px}.card h3{font-size:17px}.card p{font-size:13.5px}
+ nav a{display:none}
+ .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:6;padding:10px 14px;background:var(--deep);gap:12px;align-items:center;justify-content:space-between;color:#fff}
+ .mbar .btn{min-height:48px;font-size:16px;padding:0 22px;flex:1}
+ footer{padding-bottom:96px}
+}
+@media(prefers-reduced-motion:reduce){.btn{transition:none}.btn:hover{transform:none}}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
+.rv.in{opacity:1;transform:none}
+.art .photo img{animation:kb 18s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.1) translate(-2%,-2%)}}
+.book{animation:float 5s ease-in-out infinite}
+@keyframes float{0%,100%{transform:rotate(-5deg) translateY(0)}50%{transform:rotate(-3deg) translateY(-12px)}}
+.steam{position:absolute;left:26%;top:6%;width:30%;height:30%;pointer-events:none}
+.steam i{position:absolute;bottom:0;width:18px;height:60px;border-radius:50%;background:#fff;filter:blur(10px);opacity:0;animation:steam 4s ease-out infinite}
+.steam i:nth-child(1){left:10%}.steam i:nth-child(2){left:45%;animation-delay:1.3s}.steam i:nth-child(3){left:80%;animation-delay:2.6s}
+@keyframes steam{0%{transform:translateY(0) scaleX(1);opacity:0}25%{opacity:.55}100%{transform:translateY(-90px) scaleX(2.2);opacity:0}}
+.week-row .day{transition:transform .4s,box-shadow .4s,background .4s}
+.week-row .day.on{transform:translateY(-8px);box-shadow:0 14px 28px #1f4fb533;border-top-color:var(--red)}
+.card{transition:transform .3s,box-shadow .3s}.card:hover{transform:translateY(-6px);box-shadow:0 18px 34px #14213d22}
+.card img{transition:transform .6s}.card:hover img{transform:scale(1.06)}.card{isolation:isolate}
+.count{font-family:"Young Serif",serif;font-size:clamp(40px,6vw,64px);color:var(--red);line-height:1}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:40px;text-align:center}
+.stats p{margin:6px 0 0;font-weight:600}
+.box .btn{animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 8px 24px #e2452b44,0 0 0 0 #e2452b66}50%{box-shadow:0 8px 24px #e2452b44,0 0 0 14px #e2452b00}}
+.perm{display:block;font-weight:700;color:var(--blue);margin-top:4px}
+@media(max-width:600px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.art .photo img,.book,.steam i,.box .btn{animation:none}.steam{display:none}}
+#bar{position:fixed;top:0;left:0;height:4px;width:0;background:var(--red);z-index:9}
+.rot{font-size:19px;color:#fff;margin:-4px 0 14px;line-height:1.6;min-height:1.6em}.rot span{color:#ffd8cf;font-weight:700;white-space:nowrap;text-decoration:underline 3px var(--red);text-underline-offset:6px;transition:opacity .35s}.rot span.out{opacity:0}@media(max-width:600px){.rot{min-height:3.2em}.rot span{display:block}}
+.ticker{background:var(--red);color:#fff;overflow:hidden;white-space:nowrap;padding:14px 0;font-weight:700}
+.ticker div{display:inline-flex;gap:38px;animation:tick 40s linear infinite;padding-left:38px}
+.ticker span::before{content:"•";margin-right:38px;opacity:.6}
+@keyframes tick{to{transform:translateX(-50%)}}
+.load{background:var(--deep);color:#fff;text-align:center}
+.load .count{color:#ff8a73;font-size:clamp(70px,13vw,140px)}
+.load p{color:#d7e1f7;max-width:640px;margin:10px auto 0}
+.vs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin-top:34px}
+.vs div{border-radius:20px;padding:26px}
+.vs .a{background:var(--band)}.vs .b{background:var(--blue);color:#fff}
+.vs ul{list-style:none;padding:0;margin:0}.vs li{padding:9px 0 9px 32px;position:relative;border-bottom:1px solid #8aa0d033}
+.vs .a li::before{content:"✕";position:absolute;left:4px;color:var(--red);font-weight:700}
+.vs .b li::before{content:"✓";position:absolute;left:4px;color:#ffd8cf;font-weight:700}
+.quiz{background:var(--band)}
+.opts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:26px}
+.opts button{min-height:64px;border-radius:16px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:600 16px Figtree,sans-serif;cursor:pointer;padding:10px;transition:transform .2s,border-color .2s}
+.opts button:hover,.opts button[aria-pressed=true]{border-color:var(--red);transform:translateY(-3px)}
+.opts button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+#res{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:22px;align-items:center;margin-top:24px;background:var(--bg);border-radius:20px;padding:18px;opacity:0;transform:scale(.96);transition:.4s}
+#res.show{opacity:1;transform:none}#res[hidden]{display:none}
+#res img{border-radius:14px;aspect-ratio:4/3;object-fit:cover;width:100%}
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:30px;align-items:center;margin-top:30px}
+.calc label{display:block;font-weight:700;margin:18px 0 6px}
+.calc input[type=range]{width:100%;accent-color:var(--red);height:32px}
+.calc output{float:right;color:var(--red)}
+.out{background:var(--deep);color:#fff;border-radius:22px;padding:30px;text-align:center}
+.out big{display:block;font-family:"Young Serif",serif;font-size:clamp(46px,7vw,70px);color:#ff8a73;line-height:1.05;margin:6px 0}
+.obj{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:30px}
+.obj div{border-radius:18px;padding:24px;background:var(--band);border-left:5px solid var(--red)}
+.obj q{display:block;font-family:"Young Serif",serif;font-size:20px;margin-bottom:8px;quotes:"“" "”"}
+.need{background:var(--red);color:#fff;text-align:center}
+.need h2{color:#fff}.need p{max-width:680px;margin:0 auto 1em;font-size:19px}
+@media(max-width:900px){.opts{grid-template-columns:repeat(2,minmax(0,1fr))}.obj,.calc{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.vs,#res{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.ticker div{animation:none}.rot span{transition:none}#res{transition:none}}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+
+<nav><div class="wrap"><b>Cozinho ao Domingo</b></div></nav>
+
+<header class="hero">
+ <div class="wrap">
+  <div>
+   <h1>Cozinhas uma vez ao domingo. De segunda a sexta, o jantar está feito.</h1>
+   <p class="rot">Esta segunda ao jantar: <span id="rot">empadão de carne</span></p>
+   <p class="lead">Para quem chega a casa cansada e ainda tem a família à espera do jantar. 8 semanas de comida portuguesa para 4 pessoas, com o plano de domingo, a lista de compras e as receitas num só guia.</p>
+   <ul>
+    <li>Uma sessão de 2h30 a 3h, com o plano minuto a minuto</li>
+    <li>Comida de casa: empadão, feijoada, bacalhau com natas, caldo verde</li>
+    <li>A regra 2 + 3 para quinta-feira saber tão bem como segunda</li>
+   </ul>
+   <div class="price"><div><strong>€19,90</strong> <span>· pagamento único</span></div></div>
+   <p class="small">PDF para telemóvel, tablet ou para imprimir. Recebes o acesso por email logo a seguir ao pagamento.</p>
+  </div>
+  <div class="art">
+   <div class="photo"><img src="img/capa.jpg" alt="Recipientes de vidro com os jantares da semana prontos numa bancada de madeira"></div><div class="steam"><i></i><i></i><i></i></div>
+   <div class="book"><img src="img/s1-empadao-carne.jpg" alt=""><div>Cozinho ao Domingo<small>8 semanas de jantares para a família</small></div></div>
+  </div>
+ </div>
+</header>
+<div class="ticker" aria-hidden="true"><div><span>Empadão de carne</span><span>Feijoada com couve</span><span>Bacalhau com natas</span><span>Caldo verde</span><span>Lasanha de carne</span><span>Frango assado</span><span>Rojões com batata</span><span>Pescada no forno</span><span>Pregos no pão</span><span>Pizza de tabuleiro</span><span>Bacalhau à Gomes de Sá</span><span>Bochechas de porco</span><span>Almôndegas</span><span>Sopa da pedra</span><span>Frango à caçador</span><span>Quiche</span><span>Empadão de carne</span><span>Feijoada com couve</span><span>Bacalhau com natas</span><span>Caldo verde</span><span>Lasanha de carne</span><span>Frango assado</span><span>Rojões com batata</span><span>Pescada no forno</span><span>Pregos no pão</span><span>Pizza de tabuleiro</span><span>Bacalhau à Gomes de Sá</span><span>Bochechas de porco</span><span>Almôndegas</span><span>Sopa da pedra</span><span>Frango à caçador</span><span>Quiche</span></div></div>
+
+<section class="pain">
+ <div class="wrap">
+  <img src="img/s2-frango-assado.jpg" alt="Frango assado com batatas num tabuleiro">
+  <div>
+   <h2>Não é cozinhar que te cansa. É ter de pensar no jantar todos os dias.</h2>
+   <p>Ainda estás no trabalho ou no trânsito e a cabeça já está no frigorífico. Chegas, abres a porta, e alguém pergunta: "O que é o jantar?"</p>
+   <p>E quando não dá, vem a massa com salsichas, a pizza encomendada e aquela pontinha de culpa por mais uma noite assim. No dia seguinte, tudo outra vez.</p>
+   <p><b>O Cozinho ao Domingo tira-te esse peso.</b> Decides, compras e cozinhas uma vez, ao domingo. De segunda a sexta só aqueces ou acabas o prato, em 15 a 25 minutos, e o resto da noite é teu e de quem está à mesa contigo.</p>
+  </div>
+ </div>
+</section>
+
+<section class="load">
+ <div class="wrap">
+  <h2>Quantas vezes por ano decides o que é o jantar?</h2>
+  <div class="count rv" data-n="260" id="c260">0</div>
+  <p>5 jantares por semana, 52 semanas. São 260 decisões, quase sempre ao fim do dia, quando já não há energia para mais nenhuma. Com o guia, decides 8 domingos e o resto já está pensado.</p>
+ </div>
+</section>
+
+<section>
+ <div class="wrap">
+  <div class="center"><h2>A tua semana, antes e depois</h2></div>
+  <div class="vs">
+   <div class="a rv"><h3>Sem plano</h3><ul><li>Pensar no jantar ainda no trabalho</li><li>Ir ao supermercado várias vezes por semana</li><li>Comida encomendada quando não dá mais</li><li>Cozinhar todas as noites, cansada</li><li>Ingredientes esquecidos a estragar no frigorífico</li></ul></div>
+   <div class="b rv"><h3>Com o Cozinho ao Domingo</h3><ul><li>A ementa da semana já está escolhida</li><li>Uma ida às compras, com a lista pronta</li><li>Comida de casa de segunda a sexta</li><li>15 a 25 minutos por noite para aquecer ou acabar</li><li>Compras certas para os 5 jantares</li></ul></div>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="wrap">
+  <div class="center">
+   <h2>Como corre uma semana</h2>
+   <p>Uma sessão ao domingo e cinco jantares que já estão feitos.</p>
+  </div>
+  <div class="week-row">
+   <div class="day sun"><b>Domingo</b><span>Segues o plano: cortas tudo, cozinhas em 3 bicos e no forno, guardas.</span></div>
+   <div class="day"><b>Segunda</b><span>Tiras do frigorífico e vai ao forno.</span></div>
+   <div class="day"><b>Terça</b><span>Aqueces e fazes um arroz em 15 minutos.</span></div>
+   <div class="day"><b>Quarta</b><span>Passou do congelador para o frigorífico na véspera. Aqueces.</span></div>
+   <div class="day"><b>Quinta</b><span>O mesmo: descongelou de noite, aqueces ao jantar.</span></div>
+   <div class="day"><b>Sexta</b><span>Cozes a massa e o jantar está na mesa.</span></div>
+  </div>
+  <div class="rule">
+   <div><big>2</big><h3>dias no frigorífico</h3><p>Os jantares de segunda e terça ficam no frigorífico. Nenhum prato fica lá mais de 2 dias.</p></div>
+   <div><big>3</big><h3>dias no congelador</h3><p>Os de quarta, quinta e sexta vão logo para o congelador e passam para o frigorífico na véspera, à noite.</p></div>
+  </div>
+  <div class="stats">
+   <div class="rv"><span class="count" data-n="40">0</span><p>jantares planeados</p></div>
+   <div class="rv"><span class="count" data-n="46">0</span><p>receitas com foto</p></div>
+   <div class="rv"><span class="count" data-n="8">0</span><p>listas de compras</p></div>
+   <div class="rv"><span class="count" data-n="1">0</span><p>sessão por semana</p></div>
+  </div>
+ </div>
+</section>
+
+<section style="padding-top:0">
+ <div class="wrap">
+  <div class="center">
+   <h2>8 semanas, cada uma com o seu tema</h2>
+   <p>Começas pela que te apetecer. Cada semana tem 5 jantares, quase todas trazem uma sopa e todas são para 4 pessoas.</p>
+  </div>
+  <div class="grid8" id="weeks"></div>
+  <p class="small" style="text-align:center;margin-top:18px">As fotografias são imagens ilustrativas.</p>
+ </div>
+</section>
+
+<section class="quiz">
+ <div class="wrap">
+  <div class="center">
+   <h2>Por qual semana deves começar?</h2>
+   <p>Escolhe o que é mais difícil aí em casa.</p>
+  </div>
+  <div class="opts" id="opts">
+   <button type="button" data-w="5">Tenho pouco tempo ao domingo</button>
+   <button type="button" data-w="6">Os miúdos são esquisitos</button>
+   <button type="button" data-w="3">O orçamento está apertado</button>
+   <button type="button" data-w="0">Já não tenho ideias</button>
+  </div>
+  <div id="res" hidden aria-live="polite"></div>
+ </div>
+</section>
+
+<section class="pain">
+ <div class="wrap">
+  <div>
+   <h2>Imagina a quarta-feira.</h2>
+   <p>Chegas a casa às sete. Não há lista para fazer nem compras de última hora. O jantar de hoje passou do congelador para o frigorífico ontem à noite.</p>
+   <p>Vai ao forno, pões a mesa, e enquanto aquece ajudas nos trabalhos de casa, tomas um banho ou simplesmente sentas-te cinco minutos. Às oito, está toda a gente a comer comida de casa, feita por ti.</p>
+   <p><b>Não é magia. É um domingo bem organizado, e o guia diz-te exatamente o que fazer a cada minuto.</b></p>
+  </div>
+  <img src="img/s5-caldo-verde.jpg" alt="Tigela de caldo verde numa mesa de cozinha">
+ </div>
+</section>
+
+<section class="inside" id="amostra">
+ <div class="wrap">
+  <div class="center">
+   <h2>Por dentro do guia</h2>
+   <p style="color:#d7e1f7">Cada semana traz a ementa, a lista de compras organizada por secção do supermercado, o plano de domingo minuto a minuto e as receitas. Aqui está uma amostra da Semana 1, tal como aparece no PDF.</p>
+  </div>
+  <div class="sample">
+   <div class="paper">
+    <img src="img/s1-empadao-carne.jpg" alt="Empadão de carne gratinado num tabuleiro de vidro">
+    <div class="tag">SEGUNDA</div>
+    <h3>Empadão de carne</h3>
+    <p>Puré de 1 kg de batata, 200 ml de leite, 30 g de manteiga e noz-moscada. Metade do refogado de carne com 1 polpa de tomate. Monta em camadas: puré, carne, puré, e cobre com queijo.</p>
+    <p><b>No dia:</b> forno a 200 °C, 20 min, até estar quente no centro e dourado por cima.</p>
+   </div>
+   <div class="paper">
+    <div class="tag">SEMANA 1 · LISTA DE COMPRAS</div>
+    <h4>Talho e peixaria</h4>
+    <ul><li>1 kg de carne picada mista</li><li>1 kg de peito ou coxas de frango sem osso</li><li>300 g de febras de porco</li><li>1 chouriço de carne</li><li>800 g de bacalhau desfiado já demolhado</li></ul>
+    <h4>Frutas e legumes</h4>
+    <ul><li>1 saco de batatas de 3 kg</li><li>1 kg de cebolas</li><li>1 kg de cenouras</li><li>1 couve lombarda pequena</li></ul>
+    <p class="small" style="color:#6b7686;margin:10px 0 0">Excerto. A lista completa tem também mercearia, lácteos e congelados.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="wrap">
+  <div class="center"><h2>Também incluído</h2></div>
+  <div class="bonus">
+   <div><b>Bónus 1</b><h3>15 jantares em 15 minutos</h3><p>Para as semanas em que não dá para cozinhar ao domingo.</p></div>
+   <div><b>Bónus 2</b><h3>Tabela de congelação</h3><p>Para a porta do frigorífico: quanto tempo aguenta cada prato e como descongelar.</p></div>
+   <div><b>Bónus 3</b><h3>Folhas para imprimir</h3><p>Ementa da semana em branco, lista de compras e 12 etiquetas para os recipientes.</p></div>
+  </div>
+  <div class="fit">
+   <div><h3>É para ti se</h3><ul><li>trabalhas e chegas a casa sem tempo nem ideias</li><li>cozinhas para a família e queres comida de casa, não uma dieta</li><li>preferes dar 3 horas ao domingo a pensar no jantar todos os dias</li></ul></div>
+   <div><h3>Não é para ti se</h3><ul><li>procuras um plano de emagrecimento ou de saúde</li><li>gostas de decidir o jantar no próprio dia</li><li>não tens espaço no congelador para 3 recipientes</li></ul></div>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="wrap">
+  <div class="center">
+   <h2>Quanto te custam hoje as noites sem plano?</h2>
+   <p>Ajusta aos números da tua casa.</p>
+  </div>
+  <div class="calc">
+   <div>
+    <label for="nights">Jantares encomendados por semana <output id="nOut">1</output></label>
+    <input type="range" id="nights" min="0" max="5" step="1" value="1">
+    <label for="cost">Quanto custa cada um, em média <output id="cOut">€25</output></label>
+    <input type="range" id="cost" min="10" max="60" step="5" value="25">
+   </div>
+   <div class="out" aria-live="polite">
+    <span>Em 8 semanas, isso dá</span>
+    <big id="total">€200</big>
+    <span id="cmp">O guia custa €19,90, uma vez, e dá para 40 jantares.</span>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section style="padding-top:0">
+ <div class="wrap">
+  <div class="center"><h2>"Sim, mas..."</h2></div>
+  <div class="obj">
+   <div class="rv"><q>Não tenho 3 horas ao domingo.</q><p>A semana relâmpago foi pensada para cerca de 1h45. E as 3 horas de domingo substituem o tempo que passas na cozinha todas as noites.</p></div>
+   <div class="rv"><q>Os meus filhos não comem de tudo.</q><p>A semana "Os miúdos gostam" tem nuggets caseiros, massa com queijo, douradinhos e pizza de tabuleiro, feitos por ti.</p></div>
+   <div class="rv"><q>Já tentei organizar-me e não durou.</q><p>Aqui não tens de planear nada: a ementa, a lista e a ordem de cada passo já estão feitas. Só tens de seguir.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="need">
+ <div class="wrap">
+  <h2>Cada semana sem plano são mais 5 noites a decidir à pressa.</h2>
+  <p>Não precisas de esperar pelo início do mês nem por umas férias para te organizares. Escolhes uma semana, imprimes a lista, fazes as compras no sábado. No domingo segues o plano.</p>
+  <p><b>Na segunda à noite, quando alguém perguntar o que é o jantar, já tens a resposta.</b></p>
+ </div>
+</section>
+
+<section class="offer" id="comprar">
+ <div class="wrap">
+  <div class="box">
+   <h2 style="margin-bottom:6px">Cozinho ao Domingo</h2>
+   <p class="small" style="margin:0">Guia digital em PDF</p>
+   <div class="big">€19,90</div>
+   <p class="small">Pagamento único. Sem subscrição.<span class="perm">Menos de 50 cêntimos por jantar planeado (40 jantares).</span></p>
+   <ul>
+    <li>8 semanas de jantares para 4 pessoas</li>
+    <li>8 planos de domingo minuto a minuto</li>
+    <li>8 listas de compras por secção do supermercado</li>
+    <li>46 receitas com fotografia</li>
+    <li>3 bónus: jantares de 15 minutos, tabela de congelação e folhas para imprimir</li>
+   </ul>
+   <a class="btn go" id="buy" href="#comprar">Comprar agora</a>
+   <p class="small" style="margin-top:14px">Pagamento seguro processado pela Stripe. Cartão, Apple Pay ou Google Pay.</p>
+  </div>
+ </div>
+</section>
+
+<section class="reviews">
+ <div class="wrap">
+  <div class="center"><h2>O que dizem as famílias</h2></div>
+  <div class="slot">O guia acabou de sair. As opiniões de quem o comprar vão aparecer aqui, com autorização de cada pessoa.</div>
+ </div>
+</section>
+
+<section>
+ <div class="wrap faq">
+  <h2 style="text-align:center">Perguntas frequentes</h2>
+  <details><summary>Como recebo o guia?</summary><p>Logo a seguir ao pagamento recebes um email com o link para descarregar o PDF. Podes abri-lo no telemóvel, no tablet ou imprimir.</p></details>
+  <details><summary>Demora mesmo só 2h30 a 3h?</summary><p>É o tempo indicativo para quem segue o plano. Na primeira vez conta com mais tempo; fica mais rápido a cada semana. A semana relâmpago foi pensada para cerca de 1h45.</p></details>
+  <details><summary>Que material preciso?</summary><p>5 recipientes de vidro com tampa de cerca de 2 litros que vão ao forno e ao congelador, 2 caixas para a sopa, fita-cola de papel e uma caneta, e o que já tens na cozinha: um tacho grande, uma panela, uma frigideira funda e um tabuleiro.</p></details>
+  <details><summary>A comida aguenta a semana toda?</summary><p>Por isso existe a regra 2 + 3: só os jantares de segunda e terça ficam no frigorífico, os outros vão para o congelador e descongelam no frigorífico na véspera. O guia tem as regras de conservação e a tabela de congelação.</p></details>
+  <details><summary>As doses são para quantas pessoas?</summary><p>Para 4 pessoas. Para 2, divides as quantidades a meio ou congelas metade para outra semana.</p></details>
+  <details><summary>É uma dieta?</summary><p>Não. É comida portuguesa de todos os dias. O guia não faz promessas de saúde nem de perda de peso.</p></details>
+  <details><summary>Tem receitas sem glúten ou vegetarianas?</summary><p>Algumas receitas são vegetarianas, como a lasanha de legumes e os cremes de legumes, mas o guia não foi feito para alergias ou dietas especiais. Confirma sempre os ingredientes se tens alguma restrição.</p></details>
+  <details><summary>Posso pedir reembolso?</summary><p>Como é um conteúdo digital entregue de imediato, ao comprar dás o teu consentimento para o acesso imediato e reconheces que, por isso, perdes o direito de livre resolução de 14 dias. Se o ficheiro não chegar ou tiver algum problema, escreve-nos e resolvemos.</p></details>
+ <p style="text-align:center;margin-top:36px"><a class="btn go" href="#comprar">Quero o guia por €19,90</a></p>
+ </div>
+</section>
+
+<footer>
+ <div class="wrap">
+  <div class="links"><a href="#">Termos e condições</a><a href="#">Política de privacidade</a><a href="https://www.livroreclamacoes.pt">Livro de Reclamações</a></div>
+  <p>As fotografias são imagens ilustrativas. Os tempos são indicativos e dependem do teu fogão e da tua prática.</p>
+  <p>© 2026 Cozinho ao Domingo</p>
+ </div>
+</footer>
+
+
+<script>
+{
+ // Coloca aqui o link de pagamento da Stripe (€19,90). Vazio = os botões levam à secção de compra.
+ const CHECKOUT_URL = '';
+ const weeks = [
+  ['s1-bacalhau-natas','Clássicos de casa','Empadão de carne, frango estufado com ervilhas, feijoada com couve, bacalhau com natas, esparguete à bolonhesa'],
+  ['s2-lasanha','Forno e tabuleiro','Frango assado com batatas, lombo de porco assado, almôndegas, caril suave de frango, lasanha de carne'],
+  ['s3-pescada','Peixe e leguminosas','Pescada no forno, grão com espinafres e ovo, jardineira de vitela, empadão de atum, chili'],
+  ['s4-tortilha','Semana económica','Massa de atum no forno, tortilha, sopa da pedra, frango à caçador, hambúrgueres caseiros'],
+  ['s5-caldo-verde','Inverno','Rolo de carne, frango com cogumelos e natas, rojões com batata, favas com chouriço, caldo verde com feijão'],
+  ['s6-pregos','Semana relâmpago','Quiche, salteado de porco, massa no forno com frango, bifinhos de peru com cogumelos, pregos no pão'],
+  ['s7-pizza','Os miúdos gostam','Nuggets caseiros, massa com queijo e brócolos, douradinhos, empadas, pizza de tabuleiro'],
+  ['s8-gomes-de-sa','Pratos de festa','Bacalhau à Gomes de Sá, frango de churrasco, vitela estufada com cenoura, bochechas de porco com puré, lasanha de legumes']
+ ];
+ document.getElementById('weeks').innerHTML = weeks.map((w,i)=>`<div class="card"><img src="img/${w[0]}.jpg" alt=""><div><span class="n">Semana ${i+1}</span><h3>${w[1]}</h3><p>${w[2]}</p></div></div>`).join('');
+ const io = new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);const n=e.target.querySelector('.count');if(n)countUp(n)}}),{threshold:.15});
+ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+ function countUp(el){const t=+el.dataset.n;if(reduce){el.textContent=t;return}const s=performance.now();const step=now=>{const k=Math.min(1,(now-s)/1200);el.textContent=Math.round(t*(1-(1-k)**3));if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
+ document.querySelectorAll('section .center, .card, .day, .rule>div, .paper, .bonus>div, .fit>div, .box, .pain img, .pain .wrap>div, .stats>div, details').forEach(el=>el.classList.add('rv'));
+ document.querySelectorAll('.rv').forEach(el=>{if(el.id!=='c260')io.observe(el)});
+ const days=[...document.querySelectorAll('.week-row .day')]; let di=0;
+ if(!reduce) setInterval(()=>{days.forEach(d=>d.classList.remove('on'));days[di].classList.add('on');di=(di+1)%days.length},1400); const bar=document.getElementById('bar');addEventListener('scroll',()=>{const h=document.documentElement;bar.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+ const rotList=['empadão de carne','frango assado com batatas','caril suave de frango','rojões com batata','pizza de tabuleiro','bacalhau à Gomes de Sá'];let ri=0;const rot=document.getElementById('rot');
+ if(!reduce)setInterval(()=>{rot.classList.add('out');setTimeout(()=>{ri=(ri+1)%rotList.length;rot.textContent=rotList[ri];rot.classList.remove('out')},350)},2600);
+ const big=document.getElementById('c260');const io2=new IntersectionObserver(es=>{if(es[0].isIntersecting){big.classList.add('in');countUp(big);io2.disconnect()}},{threshold:.4});io2.observe(big);
+ const res=document.getElementById('res');
+ document.getElementById('opts').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('#opts button').forEach(x=>x.setAttribute('aria-pressed',x===b));const w=weeks[+b.dataset.w];const n=+b.dataset.w+1;res.hidden=false;res.classList.remove('show');res.innerHTML=`<img src="img/${w[0]}.jpg" alt=""><div><span class="small">A tua semana para começar</span><h3>Semana ${n}: ${w[1]}</h3><p>${w[2]}.</p><a href="#amostra" style="color:var(--red);font-weight:700">Ver uma amostra do guia ↓</a></div>`;requestAnimationFrame(()=>requestAnimationFrame(()=>res.classList.add('show')))});
+ const nI=document.getElementById('nights'),cI=document.getElementById('cost');
+ function calc(){const n=+nI.value,k=+cI.value,t=n*k*8;document.getElementById('nOut').textContent=n;document.getElementById('cOut').textContent='€'+k;document.getElementById('total').textContent='€'+t;document.getElementById('cmp').textContent=t>19.9?`O guia custa €19,90, uma vez, menos do que ${Math.max(1,Math.ceil(19.9/k))===1?'um só jantar encomendado':Math.ceil(19.9/k)+' jantares encomendados'}, e dá para 40 jantares.`:'O guia custa €19,90, uma vez, e dá para 40 jantares de comida de casa.'}
+ nI.addEventListener('input',calc);cI.addEventListener('input',calc);calc(); if (CHECKOUT_URL) {
+  document.getElementById('buy').href = CHECKOUT_URL;
+  document.querySelectorAll('.go').forEach(a=>a.href=CHECKOUT_URL);
+ }
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script></body>
+</html>
