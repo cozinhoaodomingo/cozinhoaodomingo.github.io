@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Obrigado · Cozinho ao Domingo</title>
+<script src="pixel.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="legal.css">
+<style>
+main{text-align:center}
+.ok{width:76px;height:76px;border-radius:50%;background:#e7f6ee;color:#1d8a52;display:flex;align-items:center;justify-content:center;font-size:40px;margin:0 auto 18px}
+.lead{font-size:19px;color:var(--soft);max-width:560px;margin:0 auto 30px}
+.dl{display:inline-block;background:#e2452b;color:#fff;text-decoration:none;font-weight:700;font-size:20px;padding:18px 34px;border-radius:14px;box-shadow:0 10px 24px rgba(226,69,43,.3)}
+.dl:hover{filter:brightness(1.05)}
+.cover{width:220px;border-radius:12px;box-shadow:0 16px 36px rgba(22,58,135,.25);margin:34px auto 0;display:block}
+.steps{text-align:left;max-width:560px;margin:40px auto 0;padding:24px 26px;border:1px solid var(--line);border-radius:16px}
+.steps h2{border:0;padding:0;margin:0 0 10px;font-size:22px}
+.steps li{margin-bottom:8px}
+</style>
+</head>
+<body>
+<nav><div><a href="index.html">Cozinho ao Domingo</a></div></nav>
+<main>
+ <div class="ok" aria-hidden="true">✓</div>
+ <h1>Obrigado! O teu guia está pronto.</h1>
+ <p class="lead">O pagamento foi confirmado. Descarrega já o guia em PDF e guarda-o no telemóvel ou no computador. Também vais receber o recibo por email.</p>
+ <a class="dl" id="dl" href="https://drive.google.com/file/d/17nOfu4EumMDcKA-VKv9Bzgast6F3Ww51/view" target="_blank" rel="noopener">Descarregar o guia (PDF)</a>
+ <img class="cover" src="img/capa.jpg" alt="Capa do guia Cozinho ao Domingo">
+ <div class="steps">
+  <h2>Por onde começar</h2>
+  <ol>
+   <li>Abre o guia e escolhe a semana que mais te apetece. Não precisas de começar pela semana 1.</li>
+   <li>Leva a lista de compras ao supermercado no sábado.</li>
+   <li>No domingo, segue o plano pela ordem indicada. Os jantares de segunda e terça ficam no frigorífico, e os de quarta a sexta vão para o congelador.</li>
+  </ol>
+  <p>Dúvidas ou problemas com o download? Escreve para <a href="mailto:cozinhoaodomingo@gmail.com">cozinhoaodomingo@gmail.com</a>. Tens 7 dias de garantia: se não gostares, devolvemos os €19,90.</p>
+ </div>
+</main>
+<footer><div><a href="termos.html">Termos e condições</a><a href="privacidade.html">Política de privacidade</a><a href="#" onclick="cadCookieSettings();return false">Definições de cookies</a></div></footer>
+<script>
+(function(){
+ // A Stripe redireciona para aqui com ?session_id=cs_...
+ var sid = new URLSearchParams(location.search).get('session_id');
+ if (!sid || sid.indexOf('cs_') !== 0) return;          // visita direta: não conta como compra
+ var k = 'cad_purchase_' + sid;
+ try { if (localStorage.getItem(k)) return; localStorage.setItem(k, '1'); } catch (e) {}
+ cadTrack('Purchase', {content_name:'Cozinho ao Domingo', content_type:'product', content_ids:['cozinho-ao-domingo'], value:19.90, currency:'EUR'}, {eventID: sid});
+})();
+</script>
+</body>
+</html>
